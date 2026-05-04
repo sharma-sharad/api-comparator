@@ -1,0 +1,7 @@
+customtkinter>=5.2.0
+requests>=2.31.0
+xmltodict>=0.13.0
+deepdiff>=6.7.0
+pandas>=2.1.0
+lxml>=5.1.0
+pyinstaller>=6.3.0

@@ -1,0 +1,7 @@
+test_name,api_type,method,legacy_url,new_url,legacy_headers,new_headers,legacy_body,new_body,response_mapping
+Get User 1,REST,GET,https://jsonplaceholder.typicode.com/users/1,https://jsonplaceholder.typicode.com/users/1,,,,,
+Get Post 1,REST,GET,https://jsonplaceholder.typicode.com/posts/1,https://jsonplaceholder.typicode.com/posts/1,,,,,
+Get User vs Post (mismatch),REST,GET,https://jsonplaceholder.typicode.com/users/1,https://jsonplaceholder.typicode.com/posts/1,,,,,
+Create Post,REST,POST,https://jsonplaceholder.typicode.com/posts,https://jsonplaceholder.typicode.com/posts,"{""Content-Type"": ""application/json""}","{""Content-Type"": ""application/json""}","{""title"": ""foo"", ""body"": ""bar"", ""userId"": 1}","{""title"": ""foo"", ""body"": ""bar"", ""userId"": 1}",
+SOAP Calculator Add,SOAP,POST,http://www.dneonline.com/calculator.asmx,http://www.dneonline.com/calculator.asmx,,, <Add xmlns="http://tempuri.org/"><intA>5</intA><intB>3</intB></Add>, <Add xmlns="http://tempuri.org/"><intA>5</intA><intB>3</intB></Add>,
+Map Example (User to Post structure),REST,GET,https://jsonplaceholder.typicode.com/users/1,https://jsonplaceholder.typicode.com/posts/1,,,,,"{""name"": ""title"", ""email"": ""body""}"
