@@ -1,0 +1,35 @@
+Test Name,API Type,Status,Legacy Status Code,New Status Code,Status Code Match,Body Match,Diff Count,Diff Summary,Legacy Response Time (ms),New Response Time (ms),Diff Details,Error
+Get User 1,REST,MATCH,200.0,200.0,✓,✓,0,Responses match perfectly,170.22,172.17,,
+Get Post 1,REST,MATCH,200.0,200.0,✓,✓,0,Responses match perfectly,122.03,214.27,,
+Get User vs Post (mismatch),REST,MISMATCH,200.0,200.0,✓,✗,1,1 value(s) changed,223.36,200.16,"{
+  ""values_changed"": {
+    """": {
+      ""legacy_value"": ""{'id': 1, 'name': 'Leanne Graham', 'username': 'Bret', 'email': 'Sincere@april.biz', 'address': {'street': 'Kulas Light', 'suite': 'Apt. 556', 'city': 'Gwenborough', 'zipcode': '92998-3874', 'geo': {'lat': '-37.3159', 'lng': '81.1496'}}, 'phone': '1-770-736-8031 x56442', 'website': 'hildegard.org', 'company': {'name': 'Romaguera-Crona', 'catchPhrase': 'Multi-layered client-server neural-net', 'bs': 'harness real-time e-markets'}}"",
+      ""new_value"": ""{'userId': 1, 'id': 1, 'title': 'sunt aut facere repellat provident occaecati excepturi optio reprehenderit', 'body': 'quia et suscipit\\nsuscipit recusandae consequuntur expedita et cum\\nreprehenderit molestiae ut ut quas totam\\nnostrum rerum est autem sunt rem eveniet architecto'}""
+    }
+  }
+}",
+Create Post,REST,MATCH,201.0,201.0,✓,✓,0,Responses match perfectly,142.25,266.98,,
+SOAP Calculator Add,SOAP,ERROR,,,✓,✓,0,Both responses are empty,,,,Connection failed: unable to reach http://www.dneonline.com/calculator.asmx
+Map Example (User to Post structure),REST,MISMATCH,200.0,200.0,✓,✗,8,2 value(s) changed; 1 field(s) added; 5 field(s) removed,105.02,130.33,"{
+  ""values_changed"": {
+    ""title"": {
+      ""legacy_value"": ""Leanne Graham"",
+      ""new_value"": ""sunt aut facere repellat provident occaecati excepturi optio reprehenderit""
+    },
+    ""body"": {
+      ""legacy_value"": ""Sincere@april.biz"",
+      ""new_value"": ""quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto""
+    }
+  },
+  ""added_in_new"": {
+    ""userId"": ""1""
+  },
+  ""removed_from_new"": {
+    ""username"": ""Bret"",
+    ""address"": ""{'street': 'Kulas Light', 'suite': 'Apt. 556', 'city': 'Gwenborough', 'zipcode': '92998-3874', 'geo': {'lat': '-37.3159', 'lng': '81.1496'}}"",
+    ""phone"": ""1-770-736-8031 x56442"",
+    ""website"": ""hildegard.org"",
+    ""company"": ""{'name': 'Romaguera-Crona', 'catchPhrase': 'Multi-layered client-server neural-net', 'bs': 'harness real-time e-markets'}""
+  }
+}",
